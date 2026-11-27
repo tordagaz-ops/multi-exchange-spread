@@ -43,6 +43,7 @@ packages = ["src/mcp_spread_scanner"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+addopts = "-q -m 'not live'"
 asyncio_mode = "auto"
 markers = [
   "live: talks to real exchanges, skipped with -m 'not live'",
