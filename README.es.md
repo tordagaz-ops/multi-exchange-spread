@@ -359,7 +359,7 @@ puedes registrar, comparar y reproducir.
 
 ## Pruebas
 
-**245 pruebas en cinco capas**, todas en este repositorio:
+**246 pruebas en cinco capas**, todas en este repositorio:
 
 | Capa | Cantidad | Qué demuestra |
 | --- | --- | --- |

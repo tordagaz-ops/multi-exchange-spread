@@ -352,7 +352,7 @@ can log, diff and replay.
 
 ## Tests
 
-**245 tests, five layers**, all in this repository:
+**246 tests, five layers**, all in this repository:
 
 | Layer | Count | What it proves |
 | --- | --- | --- |
