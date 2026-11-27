@@ -143,6 +143,37 @@ Configuración del cliente:
 }
 ```
 
+
+## Desplegar en Render (gratis)
+
+El repositorio incluye un Blueprint `render.yaml`, así que el servidor funciona en
+una URL HTTPS pública sin clave de API, sin tarjeta y sin Docker.
+
+1. Abre el panel de Render y pulsa **New -> Blueprint**
+   (<https://dashboard.render.com/blueprints>).
+2. Conecta GitHub y da a Render acceso a este repositorio.
+3. Selecciona el repositorio y pulsa **Apply**. Render lee `render.yaml`:
+   compila con `pip install .`, arranca con `python -m mcp_spread_scanner` y comprueba
+   `/health`.
+4. Cuando termine la primera compilación (2-4 minutos), abre la URL que muestra
+   Render: `https://multi-exchange-spread.onrender.com`.
+
+Esa página es la vista humana del servidor: enumera todas las herramientas. El
+punto de entrada MCP es `https://multi-exchange-spread.onrender.com/mcp` (Streamable HTTP), y una
+entrada de cliente queda así:
+
+```json
+{"mcpServers": {"multi-exchange-spread": {"url": "https://multi-exchange-spread.onrender.com/mcp"}}}
+```
+
+`curl https://multi-exchange-spread.onrender.com/health` responde con el número de herramientas, la
+forma más rápida de comprobar que el despliegue está vivo.
+
+Notas del plan gratuito: la instancia se duerme tras 15 minutos sin tráfico, así que
+la siguiente petición tarda unos 50 segundos; 512 MB son suficientes. Si cambias el
+nombre del servicio o añades un dominio, actualiza también `MCP_PUBLIC_HOST` en
+`render.yaml`, o la comprobación de Host responderá `421`.
+
 ## Docker
 
 ```bash
@@ -328,12 +359,13 @@ puedes registrar, comparar y reproducir.
 
 ## Pruebas
 
-**204 pruebas en cuatro capas**, todas en este repositorio:
+**245 pruebas en cinco capas**, todas en este repositorio:
 
 | Capa | Cantidad | Qué demuestra |
 | --- | --- | --- |
 | Unidad | 166 | La aritmética, los adaptadores contra payloads grabados, las traducciones, cada rechazo de entrada y las cuatro herramientas en proceso. |
 | Extremo a extremo | 17 | El proceso real por stdin/stdout: handshake, esquema publicado, traducciones y cada ruta de rechazo que no debe tocar la red. |
+| Alojamiento | 41 | El puerto que asigna la plataforma, `/health`, la página de inicio y MCP por HTTP. |
 | En vivo | 21 | Los siete venues reales, ahora mismo: cotizaciones, libros, un escaneo completo, una operación dimensionada. |
 | Docker | — | Construcción, handshake y `tools/list` dentro del contenedor. |
 

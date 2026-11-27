@@ -140,6 +140,35 @@ A client configuration:
 }
 ```
 
+
+## Deploy to Render (free)
+
+The repository ships a `render.yaml` Blueprint, so the server runs on a public
+HTTPS URL with no API key, no card and no Docker step.
+
+1. Open the Render dashboard and press **New -> Blueprint**
+   (<https://dashboard.render.com/blueprints>).
+2. Connect GitHub and give Render access to this repository.
+3. Select the repository and press **Apply**. Render reads `render.yaml`:
+   build `pip install .`, start `python -m mcp_spread_scanner`, health check `/health`.
+4. When the first build finishes (2-4 minutes), open the URL Render shows:
+   `https://multi-exchange-spread.onrender.com`.
+
+That page is the human view of the server: it lists every tool. The MCP endpoint is
+`https://multi-exchange-spread.onrender.com/mcp` (Streamable HTTP), so a client entry looks like:
+
+```json
+{"mcpServers": {"multi-exchange-spread": {"url": "https://multi-exchange-spread.onrender.com/mcp"}}}
+```
+
+`curl https://multi-exchange-spread.onrender.com/health` answers with the tool count, which is the
+quickest way to prove the deployment is alive.
+
+Free-plan notes: the instance sleeps after 15 minutes without traffic, so the next
+request takes about 50 seconds; 512 MB is enough for this server. If you rename the
+service or attach a domain, also update `MCP_PUBLIC_HOST` in `render.yaml`, or the
+Host check answers `421`.
+
 ## Docker
 
 ```bash
@@ -323,12 +352,13 @@ can log, diff and replay.
 
 ## Tests
 
-**204 tests, four layers**, all in this repository:
+**245 tests, five layers**, all in this repository:
 
 | Layer | Count | What it proves |
 | --- | --- | --- |
 | Unit | 166 | The arithmetic, the adapters against recorded payloads, the words, every input rejection, and all four tools in-process. |
 | End-to-end | 17 | The real process over stdin/stdout: handshake, published schema, translations, every rejection path that must not touch a network. |
+| Hosting | 41 | The port a platform assigns, `/health`, the landing page, and mcp over http. |
 | Live | 21 | The seven real venues, right now: quotes, books, a full scan, a sized trade. |
 | Docker | — | Build, then a handshake and a `tools/list` inside the container. |
 
