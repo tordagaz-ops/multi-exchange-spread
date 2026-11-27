@@ -6,6 +6,7 @@ runtime: python
 entry: src/mcp_spread_scanner/server.py
 build:
   install: pip install .
+  command: python -m compileall -q src
 startCommand:
   type: stdio
   command: python
