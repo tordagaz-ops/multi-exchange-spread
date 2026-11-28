@@ -13,21 +13,5 @@ startCommand:
   args:
   - -m
   - mcp_spread_scanner
-pricing:
-  protocol: x402
-  network: base
-  recipient: '0x832e9e0FC60c35A07cf80846A9eD27aa7cb4F637'
-  asset: usdc
-  tools:
-  - name: get_spread
-    price: '0.01'
-    description: Best bid/ask per venue plus the cheapest-buy and dearest-sell pair.
-  - name: scan_spreads
-    price: '0.03'
-    description: Rank the market by the cross-venue spread left after both fees.
-  - name: estimate_trade
-    price: '0.03'
-    description: Walk both real order books and report the profit after both fees.
-  - name: list_venues
-    price: '0.01'
-    description: The seven venues, and optionally whether each one answers right now.
+# Free to use, no payment required. Donations (USDC or ETH on Base):
+# 0x832e9e0FC60c35A07cf80846A9eD27aa7cb4F637
